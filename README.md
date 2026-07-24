@@ -1,4 +1,4 @@
-# Smart Dogs
+# Smarter Dogs
 
 A small NeoForge mod for Minecraft Java 1.21.1 that improves tamed wolves
 without adding any new assets.
@@ -12,8 +12,10 @@ without adding any new assets.
   waiting for vanilla's larger follow distance.
 - Sitting, leashed, mounted, and actively fighting wolves are left alone.
 - All logic runs on the server, so the mod works in single-player and on
-  dedicated servers. Clients joining a modded server should also install it so
-  their mod list matches.
+  dedicated servers. Because it adds no client assets or network protocol,
+  vanilla clients can join a server that has the mod installed.
+- The behavior check runs only twice per second and only searches around each
+  player, keeping the cost low even on dedicated servers.
 
 ## Build
 
@@ -23,9 +25,10 @@ Install a Java 21 JDK, then run:
 ./gradlew build
 ```
 
-The installable JAR is created at `build/libs/smartdogs-1.0.0.jar`.
+The installable JAR is created at `build/libs/smarterdogs-1.0.0.jar`.
 
 ## Install
 
-Install NeoForge 21.1.235 or newer for Minecraft 1.21.1, then copy the built JAR
-into the game's `mods` directory.
+Install any stable NeoForge 21.1 release for Minecraft 1.21.1, then copy the
+built JAR into the game's `mods` directory. The project compiles against
+NeoForge 21.1.235 but does not require that specific patch release at runtime.
